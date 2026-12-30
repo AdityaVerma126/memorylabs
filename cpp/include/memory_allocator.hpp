@@ -15,8 +15,6 @@ private:
 
     std::vector<char> memory;
     std::size_t total_size;
-
-    // Keeps track of free and allocated memory blocks.
     std::vector<Block> blocks;
 
 public:
@@ -25,8 +23,11 @@ public:
     char* getMemory();
     std::size_t getCapacity() const;
 
-    // First Fit allocation
     void* allocate(std::size_t size);
+
+    // Phase 4
+    bool deallocate(void* ptr);
+    void displayMemory() const;
 };
 
 #endif

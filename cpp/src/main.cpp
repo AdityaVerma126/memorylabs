@@ -9,35 +9,35 @@ int main() {
 
     MemoryArena arena(1024);
 
-    std::cout << "Memory Arena Created: "
-              << arena.getCapacity() << " bytes\n\n";
+    void* A = arena.allocate(200);
+    void* B = arena.allocate(300);
+    void* C = arena.allocate(100);
 
-    void* allocationA = arena.allocate(200);
-    void* allocationB = arena.allocate(300);
-    void* allocationC = arena.allocate(100);
+    std::cout << "\nInitial Allocations:\n";
 
-    std::cout << "Allocation Results:\n";
+    std::cout << "A: " << (A ? "SUCCESS" : "FAILED") << '\n';
+    std::cout << "B: " << (B ? "SUCCESS" : "FAILED") << '\n';
+    std::cout << "C: " << (C ? "SUCCESS" : "FAILED") << '\n';
 
-    std::cout << "A (200 bytes): "
-              << (allocationA ? "SUCCESS" : "FAILED") << '\n';
+    arena.displayMemory();
 
-    std::cout << "B (300 bytes): "
-              << (allocationB ? "SUCCESS" : "FAILED") << '\n';
+    // Deallocate B.
+    std::cout << "\nDeallocating B...\n";
 
-    std::cout << "C (100 bytes): "
-              << (allocationC ? "SUCCESS" : "FAILED") << '\n';
-              
-    void* allocationD = arena.allocate(500);
+    if (arena.deallocate(B)) {
+        std::cout << "B released successfully!\n";
+    }
 
-    std::cout << "D (500 bytes): "
-          << (allocationD ? "SUCCESS" : "FAILED") << '\n';
+    arena.displayMemory();
 
-    std::cout << "\nAllocated Addresses:\n";
+    // Deallocate C.
+    std::cout << "\nDeallocating C...\n";
 
-    std::cout << "A: " << allocationA << '\n';
-    std::cout << "B: " << allocationB << '\n';
-    std::cout << "C: " << allocationC << '\n';
-    std::cout << "D: " << allocationD << '\n';
+    if (arena.deallocate(C)) {
+        std::cout << "C released successfully!\n";
+    }
+
+    arena.displayMemory();
 
     return 0;
 }
