@@ -49,4 +49,6 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/memory_lab.dir/DependInfo.cmake"
+  "CMakeFiles/allocator_tests.dir/DependInfo.cmake"
+  "CMakeFiles/memory_benchmark.dir/DependInfo.cmake"
   )

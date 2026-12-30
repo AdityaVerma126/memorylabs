@@ -1,3 +1,6 @@
 /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/memory_lab.dir
+/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/allocator_tests.dir
+/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/memory_benchmark.dir
+/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/test.dir
 /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/edit_cache.dir
 /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/rebuild_cache.dir

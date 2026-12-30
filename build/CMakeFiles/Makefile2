@@ -64,10 +64,14 @@ CMAKE_BINARY_DIR = /Users/adityaverma/Documents/MemoryLab/build
 
 # The main recursive "all" target.
 all: CMakeFiles/memory_lab.dir/all
+all: CMakeFiles/allocator_tests.dir/all
+all: CMakeFiles/memory_benchmark.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/memory_lab.dir/codegen
+codegen: CMakeFiles/allocator_tests.dir/codegen
+codegen: CMakeFiles/memory_benchmark.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -76,6 +80,8 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/memory_lab.dir/clean
+clean: CMakeFiles/allocator_tests.dir/clean
+clean: CMakeFiles/memory_benchmark.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -85,7 +91,7 @@ clean: CMakeFiles/memory_lab.dir/clean
 CMakeFiles/memory_lab.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2,3 "Built target memory_lab"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=7,8,9 "Built target memory_lab"
 .PHONY : CMakeFiles/memory_lab.dir/all
 
 # Build rule for subdir invocation for target.
@@ -102,7 +108,7 @@ memory_lab: CMakeFiles/memory_lab.dir/rule
 # codegen rule for target.
 CMakeFiles/memory_lab.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target memory_lab"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=7,8,9 "Finished codegen for target memory_lab"
 .PHONY : CMakeFiles/memory_lab.dir/codegen
 
 # clean rule for target.
@@ -111,10 +117,78 @@ CMakeFiles/memory_lab.dir/clean:
 .PHONY : CMakeFiles/memory_lab.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/allocator_tests.dir
+
+# All Build rule for target.
+CMakeFiles/allocator_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2,3 "Built target allocator_tests"
+.PHONY : CMakeFiles/allocator_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/allocator_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/allocator_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 0
+.PHONY : CMakeFiles/allocator_tests.dir/rule
+
+# Convenience name for target.
+allocator_tests: CMakeFiles/allocator_tests.dir/rule
+.PHONY : allocator_tests
+
+# codegen rule for target.
+CMakeFiles/allocator_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target allocator_tests"
+.PHONY : CMakeFiles/allocator_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/allocator_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/clean
+.PHONY : CMakeFiles/allocator_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/memory_benchmark.dir
+
+# All Build rule for target.
+CMakeFiles/memory_benchmark.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=4,5,6 "Built target memory_benchmark"
+.PHONY : CMakeFiles/memory_benchmark.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/memory_benchmark.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/memory_benchmark.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 0
+.PHONY : CMakeFiles/memory_benchmark.dir/rule
+
+# Convenience name for target.
+memory_benchmark: CMakeFiles/memory_benchmark.dir/rule
+.PHONY : memory_benchmark
+
+# codegen rule for target.
+CMakeFiles/memory_benchmark.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=4,5,6 "Finished codegen for target memory_benchmark"
+.PHONY : CMakeFiles/memory_benchmark.dir/codegen
+
+# clean rule for target.
+CMakeFiles/memory_benchmark.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/clean
+.PHONY : CMakeFiles/memory_benchmark.dir/clean
+
+#=============================================================================
 # Targets to build the dependencies of tests.
 
+# Build the dependencies of a test.
+test_prep/MemoryAllocatorTests: CMakeFiles/allocator_tests.dir/all
+.PHONY : test_prep/MemoryAllocatorTests
+
 # Build the dependencies of all tests.
-test_prep/all:
+test_prep/all: test_prep/MemoryAllocatorTests
 .PHONY : test_prep/all
 
 #=============================================================================

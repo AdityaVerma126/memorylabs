@@ -65,6 +65,16 @@ CMAKE_BINARY_DIR = /Users/adityaverma/Documents/MemoryLab/build
 #=============================================================================
 # Targets provided globally by CMake.
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
+	/opt/homebrew/bin/ctest $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+.PHONY : test/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
@@ -130,12 +140,67 @@ memory_lab/fast:
 .PHONY : memory_lab/fast
 
 #=============================================================================
+# Target rules for targets named allocator_tests
+
+# Build rule for target.
+allocator_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 allocator_tests
+.PHONY : allocator_tests
+
+# fast build rule for target.
+allocator_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/build
+.PHONY : allocator_tests/fast
+
+#=============================================================================
+# Target rules for targets named memory_benchmark
+
+# Build rule for target.
+memory_benchmark: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 memory_benchmark
+.PHONY : memory_benchmark
+
+# fast build rule for target.
+memory_benchmark/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/build
+.PHONY : memory_benchmark/fast
+
+#=============================================================================
 # Convenience rules to build test dependencies.
+
+# Build the dependencies of a test.
+test_prep/MemoryAllocatorTests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/MemoryAllocatorTests
+.PHONY : test_prep/MemoryAllocatorTests
 
 # Build the dependencies of a test.
 test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
+
+src/benchmark.o: src/benchmark.cpp.o
+.PHONY : src/benchmark.o
+
+# target to build an object file
+src/benchmark.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/src/benchmark.cpp.o
+.PHONY : src/benchmark.cpp.o
+
+src/benchmark.i: src/benchmark.cpp.i
+.PHONY : src/benchmark.i
+
+# target to preprocess a source file
+src/benchmark.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/src/benchmark.cpp.i
+.PHONY : src/benchmark.cpp.i
+
+src/benchmark.s: src/benchmark.cpp.s
+.PHONY : src/benchmark.s
+
+# target to generate assembly for a file
+src/benchmark.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/src/benchmark.cpp.s
+.PHONY : src/benchmark.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -167,6 +232,8 @@ src/memory_allocator.o: src/memory_allocator.cpp.o
 # target to build an object file
 src/memory_allocator.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/src/memory_allocator.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/src/memory_allocator.cpp.o
 .PHONY : src/memory_allocator.cpp.o
 
 src/memory_allocator.i: src/memory_allocator.cpp.i
@@ -175,6 +242,8 @@ src/memory_allocator.i: src/memory_allocator.cpp.i
 # target to preprocess a source file
 src/memory_allocator.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/src/memory_allocator.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/src/memory_allocator.cpp.i
 .PHONY : src/memory_allocator.cpp.i
 
 src/memory_allocator.s: src/memory_allocator.cpp.s
@@ -183,7 +252,33 @@ src/memory_allocator.s: src/memory_allocator.cpp.s
 # target to generate assembly for a file
 src/memory_allocator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/src/memory_allocator.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_benchmark.dir/build.make CMakeFiles/memory_benchmark.dir/src/memory_allocator.cpp.s
 .PHONY : src/memory_allocator.cpp.s
+
+tests/allocator_tests.o: tests/allocator_tests.cpp.o
+.PHONY : tests/allocator_tests.o
+
+# target to build an object file
+tests/allocator_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/tests/allocator_tests.cpp.o
+.PHONY : tests/allocator_tests.cpp.o
+
+tests/allocator_tests.i: tests/allocator_tests.cpp.i
+.PHONY : tests/allocator_tests.i
+
+# target to preprocess a source file
+tests/allocator_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/tests/allocator_tests.cpp.i
+.PHONY : tests/allocator_tests.cpp.i
+
+tests/allocator_tests.s: tests/allocator_tests.cpp.s
+.PHONY : tests/allocator_tests.s
+
+# target to generate assembly for a file
+tests/allocator_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/allocator_tests.dir/build.make CMakeFiles/allocator_tests.dir/tests/allocator_tests.cpp.s
+.PHONY : tests/allocator_tests.cpp.s
 
 # Help Target
 help:
@@ -193,13 +288,22 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... test"
+	@echo "... allocator_tests"
+	@echo "... memory_benchmark"
 	@echo "... memory_lab"
+	@echo "... src/benchmark.o"
+	@echo "... src/benchmark.i"
+	@echo "... src/benchmark.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
 	@echo "... src/memory_allocator.o"
 	@echo "... src/memory_allocator.i"
 	@echo "... src/memory_allocator.s"
+	@echo "... tests/allocator_tests.o"
+	@echo "... tests/allocator_tests.i"
+	@echo "... tests/allocator_tests.s"
 .PHONY : help
 
 
