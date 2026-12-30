@@ -1,7 +1,21 @@
+# CMake build files
 build/
-cpp/build/
+cmake-build-*/
+
+# macOS
 .DS_Store
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+
+# C++ compiled files
 *.o
 *.a
 *.dylib
 *.so
+*.out
