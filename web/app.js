@@ -454,3 +454,223 @@ document.getElementById("resetButton").disabled = true;
 document.getElementById("strategy").disabled = true;
 
 initializeMemoryLab();
+
+// ==========================================
+// BENCHMARK DASHBOARD
+// ==========================================
+
+async function loadBenchmarkResults() {
+
+    const status = document.getElementById("benchmarkStatus");
+
+    try {
+
+        status.textContent = "Loading benchmark results...";
+
+        const response = await fetch(
+            "benchmark_results.json",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load benchmark JSON.");
+        }
+
+        const results = await response.json();
+
+        if (!Array.isArray(results) || results.length === 0) {
+            throw new Error("Benchmark data is empty.");
+        }
+
+        const requiredFields = [
+            "strategy",
+            "totalRequests",
+            "successfulAllocations",
+            "failedAllocations",
+            "allocationTimeMs",
+            "freeMemory",
+            "largestFreeBlock",
+            "allocatedBlocks",
+            "fragmentation"
+        ];
+
+        results.forEach(result => {
+
+            requiredFields.forEach(field => {
+
+                if (!(field in result)) {
+                    throw new Error(`Missing benchmark field: ${field}`);
+                }
+            });
+
+        });
+
+        renderBenchmarkDashboard(results);
+
+        status.textContent = "Benchmark results loaded successfully.";
+
+    }
+    catch (error) {
+
+        console.error("Benchmark loading failed:", error);
+
+        status.textContent =
+            "Unable to load benchmark results. Run the C++ benchmark first.";
+    }
+}
+
+
+// ------------------------------------------
+// Render benchmark summary and charts
+// ------------------------------------------
+
+function renderBenchmarkDashboard(results) {
+
+    const fastest = results.reduce(
+        (best, current) =>
+            current.allocationTimeMs < best.allocationTimeMs
+                ? current
+                : best
+    );
+
+    const lowestFragmentation = results.reduce(
+        (best, current) =>
+            current.fragmentation < best.fragmentation
+                ? current
+                : best
+    );
+    const mostConsistent = results.reduce(
+        (best, current) =>
+            current.allocationTimeStdDevMs <
+                best.allocationTimeStdDevMs
+                ? current
+                : best
+    );
+
+    const totalRequests = results[0].totalRequests;
+
+    const totalFailures = results.reduce(
+        (sum, result) => sum + result.failedAllocations,
+        0
+    );
+
+    document.getElementById("fastestStrategy").textContent =
+        fastest.strategy;
+
+    document.getElementById("lowestFragmentation").textContent =
+        lowestFragmentation.strategy;
+    document.getElementById("mostConsistentStrategy").textContent =
+        mostConsistent.strategy;
+
+    document.getElementById("benchmarkRequests").textContent =
+        totalRequests.toLocaleString();
+
+    document.getElementById("benchmarkFailures").textContent =
+        totalFailures.toLocaleString();
+
+    renderBenchmarkChart(
+        "executionTimeChart",
+        results,
+        "allocationTimeMs",
+        "ms"
+    );
+
+    renderBenchmarkChart(
+        "fragmentationChart",
+        results,
+        "fragmentation",
+        "%"
+    );
+
+    renderBenchmarkChart(
+        "largestBlockChart",
+        results,
+        "largestFreeBlock",
+        "bytes"
+    );
+}
+
+
+// ------------------------------------------
+// Generic benchmark bar chart
+// ------------------------------------------
+
+function renderBenchmarkChart(
+    containerId,
+    results,
+    metric,
+    unit
+) {
+
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = "";
+
+    const maxValue = Math.max(
+        ...results.map(result => Number(result[metric])),
+        0.000001
+    );
+
+    results.forEach(result => {
+
+        const value = Number(result[metric]);
+
+        const percentage = (value / maxValue) * 100;
+
+        const row = document.createElement("div");
+        row.className = "benchmark-bar-row";
+
+        const label = document.createElement("span");
+        label.className = "benchmark-label";
+        label.textContent = result.strategy;
+
+        const track = document.createElement("div");
+        track.className = "benchmark-bar-track";
+
+        const bar = document.createElement("div");
+        bar.className = "benchmark-bar-fill";
+        bar.style.width = `${percentage}%`;
+
+        const valueLabel = document.createElement("span");
+        valueLabel.className = "benchmark-value";
+
+        if (unit === "bytes") {
+
+            valueLabel.textContent =
+                `${value.toLocaleString()} ${unit}`;
+
+        }
+        else if (unit === "ms") {
+
+            const deviation =
+                Number(result.allocationTimeStdDevMs);
+
+            valueLabel.textContent =
+                `${value.toFixed(2)} ± ${deviation.toFixed(2)} ms`;
+
+        }
+        else {
+
+            valueLabel.textContent =
+                `${value.toFixed(2)} ${unit}`;
+
+        }
+        track.appendChild(bar);
+
+        row.append(label, track, valueLabel);
+
+        container.appendChild(row);
+    });
+}
+
+
+// ------------------------------------------
+// Refresh benchmark button
+// ------------------------------------------
+
+document.getElementById("refreshBenchmark")
+    .addEventListener("click", loadBenchmarkResults);
+
+
+// Load benchmark data when the page starts.
+loadBenchmarkResults();

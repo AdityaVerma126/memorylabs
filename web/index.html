@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="MemoryLab is an interactive C++ memory allocator visualizer featuring First Fit, Best Fit, Worst Fit and fragmentation analytics.">
+        content="MemoryLab is an interactive C++ memory allocator visualizer featuring First Fit, Best Fit, Worst Fit and fragmentation analytics.">
 
     <title>MemoryLab | Allocator Visualizer</title>
 
@@ -106,11 +105,7 @@
                     <p>Current state of your memory arena</p>
                 </div>
 
-                <button
-                    id="resetButton"
-                    class="secondary-btn"
-                    disabled
-                >
+                <button id="resetButton" class="secondary-btn" disabled>
                     Reset Memory
                 </button>
 
@@ -138,11 +133,7 @@
 
 
             <!-- Memory Blocks -->
-            <div
-                id="memoryBlocks"
-                class="memory-blocks"
-                aria-label="Visual representation of memory blocks"
-            ></div>
+            <div id="memoryBlocks" class="memory-blocks" aria-label="Visual representation of memory blocks"></div>
 
 
             <!-- Legend -->
@@ -201,21 +192,11 @@
                         Requested memory (bytes)
                     </label>
 
-                    <input
-                        type="number"
-                        id="allocationSize"
-                        min="1"
-                        step="1"
-                        placeholder="Example: 200"
-                    >
+                    <input type="number" id="allocationSize" min="1" step="1" placeholder="Example: 200">
 
                 </div>
 
-                <button
-                    id="allocateButton"
-                    class="primary-btn"
-                    disabled
-                >
+                <button id="allocateButton" class="primary-btn" disabled>
                     Allocate Memory
                 </button>
 
@@ -231,21 +212,11 @@
                         Allocation ID to release
                     </label>
 
-                    <input
-                        type="number"
-                        id="allocationId"
-                        min="1"
-                        step="1"
-                        placeholder="Example: 1"
-                    >
+                    <input type="number" id="allocationId" min="1" step="1" placeholder="Example: 1">
 
                 </div>
 
-                <button
-                    id="deallocateButton"
-                    class="secondary-btn"
-                    disabled
-                >
+                <button id="deallocateButton" class="secondary-btn" disabled>
                     Deallocate
                 </button>
 
@@ -253,12 +224,7 @@
 
 
             <!-- Status Message -->
-            <div
-                id="message"
-                class="message"
-                role="status"
-                aria-live="polite"
-            >
+            <div id="message" class="message" role="status" aria-live="polite">
                 Initializing C++ allocator...
             </div>
 
@@ -288,6 +254,76 @@
         </section>
 
     </main>
+
+    <!-- Benchmark Dashboard -->
+    <section class="panel benchmark-panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>Performance Benchmark</h2>
+                <p>Compare allocation strategies using C++ benchmark results.</p>
+            </div>
+
+            <button id="refreshBenchmark" class="secondary-button">
+                Refresh Results
+            </button>
+        </div>
+
+        <p id="benchmarkStatus" class="benchmark-status">
+            Loading benchmark results...
+        </p>
+
+        <!-- Benchmark Summary -->
+        <div class="benchmark-grid">
+
+            <div class="benchmark-card">
+                <span>Fastest Strategy</span>
+                <strong id="fastestStrategy">--</strong>
+            </div>
+
+            <div class="benchmark-card">
+                <span>Lowest Fragmentation</span>
+                <strong id="lowestFragmentation">--</strong>
+            </div>
+
+            <div class="benchmark-card">
+                <span>Total Requests</span>
+                <strong id="benchmarkRequests">--</strong>
+            </div>
+
+            <div class="benchmark-card">
+                <span>Failed Allocations</span>
+                <strong id="benchmarkFailures">--</strong>
+            </div>
+            <div class="benchmark-card">
+                <span>Most Consistent Strategy</span>
+                <strong id="mostConsistentStrategy">--</strong>
+            </div>
+
+        </div>
+
+        <!-- Execution Time Chart -->
+        <div class="benchmark-chart-card">
+            <h3>Allocation Execution Time</h3>
+            <p>Lower execution time is better.</p>
+            <div id="executionTimeChart" class="benchmark-bars"></div>
+        </div>
+
+        <!-- Fragmentation Chart -->
+        <div class="benchmark-chart-card">
+            <h3>External Fragmentation</h3>
+            <p>Lower fragmentation indicates more contiguous free memory.</p>
+            <div id="fragmentationChart" class="benchmark-bars"></div>
+        </div>
+
+        <!-- Largest Free Block Chart -->
+        <div class="benchmark-chart-card">
+            <h3>Largest Free Block</h3>
+            <p>Shows the largest contiguous available memory region.</p>
+            <div id="largestBlockChart" class="benchmark-bars"></div>
+        </div>
+
+    </section>
 
 
     <!-- Footer -->

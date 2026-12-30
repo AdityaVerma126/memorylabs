@@ -21,6 +21,7 @@ std::size_t MemoryArena::getCapacity() const {
 
 void* MemoryArena::allocateFromBlock(
     std::size_t index,
+    
     std::size_t requested_size) {
 
     Block& block = blocks[index];
@@ -208,4 +209,41 @@ void MemoryArena::displayMemory() const {
     }
 
     std::cout << "-----------------------------\n";
+}
+std::size_t MemoryArena::getTotalFreeMemory() const {
+    std::size_t totalFree = 0;
+
+    for (const auto& block : blocks) {
+        if (block.is_free) {
+            totalFree += block.size;
+        }
+    }
+
+    return totalFree;
+}
+
+
+std::size_t MemoryArena::getLargestFreeBlock() const {
+    std::size_t largest = 0;
+
+    for (const auto& block : blocks) {
+        if (block.is_free && block.size > largest) {
+            largest = block.size;
+        }
+    }
+
+    return largest;
+}
+
+
+std::size_t MemoryArena::getAllocatedBlockCount() const {
+    std::size_t count = 0;
+
+    for (const auto& block : blocks) {
+        if (!block.is_free) {
+            count++;
+        }
+    }
+
+    return count;
 }

@@ -1,0 +1,41 @@
+[
+  {
+    "strategy": "First Fit",
+    "runs": 30,
+    "totalRequests": 3207,
+    "successfulAllocations": 3207.000000,
+    "failedAllocations": 0.000000,
+    "allocationTimeMs": 5.663457,
+    "allocationTimeStdDevMs": 0.675637,
+    "freeMemory": 317640.000000,
+    "largestFreeBlock": 279693.000000,
+    "allocatedBlocks": 1414.000000,
+    "fragmentation": 11.946543
+  },
+  {
+    "strategy": "Best Fit",
+    "runs": 30,
+    "totalRequests": 3207,
+    "successfulAllocations": 3207.000000,
+    "failedAllocations": 0.000000,
+    "allocationTimeMs": 8.868313,
+    "allocationTimeStdDevMs": 0.071591,
+    "freeMemory": 317640.000000,
+    "largestFreeBlock": 299281.000000,
+    "allocatedBlocks": 1414.000000,
+    "fragmentation": 5.779814
+  },
+  {
+    "strategy": "Worst Fit",
+    "runs": 30,
+    "totalRequests": 3207,
+    "successfulAllocations": 3207.000000,
+    "failedAllocations": 0.000000,
+    "allocationTimeMs": 9.002650,
+    "allocationTimeStdDevMs": 0.067331,
+    "freeMemory": 317640.000000,
+    "largestFreeBlock": 1077.000000,
+    "allocatedBlocks": 1414.000000,
+    "fragmentation": 99.660937
+  }
+]
