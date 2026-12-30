@@ -1,0 +1,3 @@
+/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/memory_lab.dir
+/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/edit_cache.dir
+/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles/rebuild_cache.dir
