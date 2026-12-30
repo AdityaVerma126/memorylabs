@@ -243,5 +243,5 @@ This project provides hands-on experience with:
 - Building an interactive systems visualization
 
 ## License
-
-Add a license before distributing or accepting contributions. Until a license is selected, the project should be treated as having no explicit open-source reuse license.
+No license has been specified for this project.
+All rights are reserved by default.
