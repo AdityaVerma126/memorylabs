@@ -19,51 +19,119 @@ std::size_t MemoryArena::getCapacity() const {
     return total_size;
 }
 
+void* MemoryArena::allocateFromBlock(
+    std::size_t index,
+    std::size_t requested_size) {
+
+    Block& block = blocks[index];
+
+    std::size_t remaining_size =
+        block.size - requested_size;
+
+    std::size_t allocated_offset = block.offset;
+
+    // Mark the selected block as allocated.
+    block.size = requested_size;
+    block.is_free = false;
+
+    // Split the block if unused space remains.
+    if (remaining_size > 0) {
+
+        Block remaining_block = {
+            allocated_offset + requested_size,
+            remaining_size,
+            true
+        };
+
+        blocks.insert(
+            blocks.begin() + index + 1,
+            remaining_block
+        );
+    }
+
+    return memory.data() + allocated_offset;
+}
+
+
+// FIRST FIT
 void* MemoryArena::allocate(std::size_t requested_size) {
 
-    // Zero-byte allocation is not supported.
     if (requested_size == 0) {
         return nullptr;
     }
 
-    // Search blocks from the beginning.
     for (std::size_t i = 0; i < blocks.size(); i++) {
 
-        Block& block = blocks[i];
+        if (blocks[i].is_free &&
+            blocks[i].size >= requested_size) {
 
-        // First free block large enough.
-        if (block.is_free && block.size >= requested_size) {
-
-            std::size_t remaining_size =
-                block.size - requested_size;
-
-            std::size_t allocated_offset = block.offset;
-
-            // Mark the selected block as allocated.
-            block.size = requested_size;
-            block.is_free = false;
-
-            // Create a new free block if space remains.
-            if (remaining_size > 0) {
-                Block remaining_block = {
-                    allocated_offset + requested_size,
-                    remaining_size,
-                    true
-                };
-
-                blocks.insert(
-                    blocks.begin() + i + 1,
-                    remaining_block
-                );
-            }
-
-            return memory.data() + allocated_offset;
+            return allocateFromBlock(i, requested_size);
         }
     }
 
-    // No suitable free block found.
     return nullptr;
 }
+
+
+// BEST FIT
+void* MemoryArena::allocateBestFit(
+    std::size_t requested_size) {
+
+    if (requested_size == 0) {
+        return nullptr;
+    }
+
+    std::size_t best_index = blocks.size();
+    std::size_t smallest_size = total_size + 1;
+
+    for (std::size_t i = 0; i < blocks.size(); i++) {
+
+        if (blocks[i].is_free &&
+            blocks[i].size >= requested_size &&
+            blocks[i].size < smallest_size) {
+
+            smallest_size = blocks[i].size;
+            best_index = i;
+        }
+    }
+
+    if (best_index == blocks.size()) {
+        return nullptr;
+    }
+
+    return allocateFromBlock(best_index, requested_size);
+}
+
+
+// WORST FIT
+void* MemoryArena::allocateWorstFit(
+    std::size_t requested_size) {
+
+    if (requested_size == 0) {
+        return nullptr;
+    }
+
+    std::size_t worst_index = blocks.size();
+    std::size_t largest_size = 0;
+
+    for (std::size_t i = 0; i < blocks.size(); i++) {
+
+        if (blocks[i].is_free &&
+            blocks[i].size >= requested_size &&
+            blocks[i].size > largest_size) {
+
+            largest_size = blocks[i].size;
+            worst_index = i;
+        }
+    }
+
+    if (worst_index == blocks.size()) {
+        return nullptr;
+    }
+
+    return allocateFromBlock(worst_index, requested_size);
+}
+
 
 bool MemoryArena::deallocate(void* ptr) {
 

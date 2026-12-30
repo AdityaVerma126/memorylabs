@@ -17,6 +17,10 @@ private:
     std::size_t total_size;
     std::vector<Block> blocks;
 
+    // Common logic for allocating from a selected block.
+    void* allocateFromBlock(std::size_t index,
+                            std::size_t requested_size);
+
 public:
     explicit MemoryArena(std::size_t size);
 
@@ -24,8 +28,9 @@ public:
     std::size_t getCapacity() const;
 
     void* allocate(std::size_t size);
+    void* allocateBestFit(std::size_t size);
+    void* allocateWorstFit(std::size_t size);
 
-    // Phase 4
     bool deallocate(void* ptr);
     void displayMemory() const;
 };
