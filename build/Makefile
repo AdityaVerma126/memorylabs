@@ -161,6 +161,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/memory_allocator.o: src/memory_allocator.cpp.o
+.PHONY : src/memory_allocator.o
+
+# target to build an object file
+src/memory_allocator.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.o
+.PHONY : src/memory_allocator.cpp.o
+
+src/memory_allocator.i: src/memory_allocator.cpp.i
+.PHONY : src/memory_allocator.i
+
+# target to preprocess a source file
+src/memory_allocator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.i
+.PHONY : src/memory_allocator.cpp.i
+
+src/memory_allocator.s: src/memory_allocator.cpp.s
+.PHONY : src/memory_allocator.s
+
+# target to generate assembly for a file
+src/memory_allocator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.s
+.PHONY : src/memory_allocator.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -173,6 +197,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/memory_allocator.o"
+	@echo "... src/memory_allocator.i"
+	@echo "... src/memory_allocator.s"
 .PHONY : help
 
 

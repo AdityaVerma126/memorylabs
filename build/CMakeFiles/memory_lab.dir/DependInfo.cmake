@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/adityaverma/Documents/MemoryLab/cpp/src/main.cpp" "CMakeFiles/memory_lab.dir/src/main.cpp.o" "gcc" "CMakeFiles/memory_lab.dir/src/main.cpp.o.d"
+  "/Users/adityaverma/Documents/MemoryLab/cpp/src/memory_allocator.cpp" "CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.o" "gcc" "CMakeFiles/memory_lab.dir/src/memory_allocator.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

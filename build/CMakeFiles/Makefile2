@@ -85,12 +85,12 @@ clean: CMakeFiles/memory_lab.dir/clean
 CMakeFiles/memory_lab.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2 "Built target memory_lab"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2,3 "Built target memory_lab"
 .PHONY : CMakeFiles/memory_lab.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/memory_lab.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/memory_lab.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/adityaverma/Documents/MemoryLab/build/CMakeFiles 0
 .PHONY : CMakeFiles/memory_lab.dir/rule
@@ -102,7 +102,7 @@ memory_lab: CMakeFiles/memory_lab.dir/rule
 # codegen rule for target.
 CMakeFiles/memory_lab.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/memory_lab.dir/build.make CMakeFiles/memory_lab.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2 "Finished codegen for target memory_lab"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/adityaverma/Documents/MemoryLab/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target memory_lab"
 .PHONY : CMakeFiles/memory_lab.dir/codegen
 
 # clean rule for target.
