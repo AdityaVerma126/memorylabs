@@ -1,88 +1,127 @@
 
 const TOTAL_MEMORY = 1024;
 
-let blocks = [
-    {
-        offset: 0,
-        size: TOTAL_MEMORY,
-        isFree: true,
-        id: null
-    }
-];
+let wasmModule = null;
 
+let blocks = [];
 let nextId = 1;
 let history = [];
 
 // ----------------------------------
-// Allocation strategy
+// Initialize the real C++ allocator
 // ----------------------------------
 
-function findBlock(size, strategy) {
+async function initializeMemoryLab() {
 
-    let selectedIndex = -1;
+    try {
 
-    for (let i = 0; i < blocks.length; i++) {
+        wasmModule = await createMemoryLabModule();
 
-        const block = blocks[i];
+        wasmModule.initializeArena(TOTAL_MEMORY);
 
-        if (!block.isFree || block.size < size) {
-            continue;
-        }
+        resetDisplayState();
 
-        if (strategy === "first") {
-            return i;
-        }
+        showMessage("C++ WebAssembly allocator is ready.");
 
-        if (selectedIndex === -1) {
-            selectedIndex = i;
-            continue;
-        }
+        updateUI();
 
-        if (
-            strategy === "best" &&
-            block.size < blocks[selectedIndex].size
-        ) {
-            selectedIndex = i;
-        }
+    } catch (error) {
 
-        if (
-            strategy === "worst" &&
-            block.size > blocks[selectedIndex].size
-        ) {
-            selectedIndex = i;
-        }
+        console.error("WebAssembly initialization failed:", error);
+
+        showMessage("Could not initialize the C++ allocator.", true);
     }
-
-    return selectedIndex;
 }
 
 
 // ----------------------------------
-// Allocate memory
+// Frontend display state
+// ----------------------------------
+
+function resetDisplayState() {
+
+    blocks = [
+        {
+            offset: 0,
+            size: TOTAL_MEMORY,
+            isFree: true,
+            id: null
+        }
+    ];
+
+    nextId = 1;
+    history = [];
+
+    document.getElementById("history").innerHTML =
+        '<p class="empty-state">No operations yet.</p>';
+}
+
+
+// ----------------------------------
+// Allocate using actual C++ code
 // ----------------------------------
 
 function allocateMemory(size) {
 
-    const strategy =
-        document.getElementById("strategy").value;
+    if (!wasmModule) {
+        showMessage("Allocator is not ready yet.", true);
+        return;
+    }
 
     if (!Number.isInteger(size) || size <= 0) {
         showMessage("Enter a valid positive memory size.", true);
         return;
     }
 
-    const index = findBlock(size, strategy);
+    const strategy =
+        document.getElementById("strategy").value;
+
+    let offset = -1;
+
+    if (strategy === "first") {
+        offset = wasmModule.allocateFirstFit(size);
+    }
+    else if (strategy === "best") {
+        offset = wasmModule.allocateBestFit(size);
+    }
+    else if (strategy === "worst") {
+        offset = wasmModule.allocateWorstFit(size);
+    }
+
+    if (offset === -1) {
+
+        showMessage("Allocation failed: no suitable block.", true);
+
+        addHistory("Allocation failed", `${size} bytes`);
+
+        return;
+    }
+
+    // C++ selected the actual offset.
+    // JavaScript only records it for visualization.
+
+    const index = blocks.findIndex(block =>
+        block.isFree &&
+        block.offset === offset &&
+        block.size >= size
+    );
 
     if (index === -1) {
-        showMessage("Allocation failed: no suitable block.", true);
-        addHistory("Allocation failed", `${size} bytes`);
+
+        showMessage(
+            "Display state does not match the C++ allocator.",
+            true
+        );
+
+        console.error("Unexpected allocation offset:", offset);
+
         return;
     }
 
     const block = blocks[index];
 
     const allocatedBlock = {
-        offset: block.offset,
+        offset: offset,
         size: size,
         isFree: false,
         id: nextId++
@@ -93,7 +132,7 @@ function allocateMemory(size) {
     if (remainingSize > 0) {
 
         const freeBlock = {
-            offset: block.offset + size,
+            offset: offset + size,
             size: remainingSize,
             isFree: true,
             id: null
@@ -107,7 +146,7 @@ function allocateMemory(size) {
     }
 
     showMessage(
-        `Allocation #${allocatedBlock.id} successful: ${size} bytes.`
+        `C++ allocation #${allocatedBlock.id} successful at offset ${offset}.`
     );
 
     addHistory(
@@ -120,10 +159,15 @@ function allocateMemory(size) {
 
 
 // ----------------------------------
-// Deallocate memory
+// Deallocate using actual C++ code
 // ----------------------------------
 
 function deallocateMemory(id) {
+
+    if (!wasmModule) {
+        showMessage("Allocator is not ready yet.", true);
+        return;
+    }
 
     const index = blocks.findIndex(
         block => !block.isFree && block.id === id
@@ -134,6 +178,17 @@ function deallocateMemory(id) {
         return;
     }
 
+    const offset = blocks[index].offset;
+
+    // Ask C++ to release the memory.
+    const released = wasmModule.deallocateMemory(offset);
+
+    if (!released) {
+        showMessage("C++ allocator rejected the deallocation.", true);
+        return;
+    }
+
+    // Update the visualization after C++ confirms success.
     blocks[index].isFree = true;
     blocks[index].id = null;
 
@@ -156,7 +211,7 @@ function deallocateMemory(id) {
         blocks.splice(index, 1);
     }
 
-    showMessage(`Allocation #${id} released successfully.`);
+    showMessage(`C++ released allocation #${id}.`);
 
     addHistory(`Deallocated block #${id}`, "Memory released");
 
@@ -165,7 +220,7 @@ function deallocateMemory(id) {
 
 
 // ----------------------------------
-// Update memory visualization
+// Update dashboard
 // ----------------------------------
 
 function updateUI() {
@@ -207,10 +262,13 @@ function updateUI() {
             ? "FREE"
             : `#${block.id}`;
 
-        element.innerHTML = `
-            <strong>${title}</strong>
-            <span>${block.size} B</span>
-        `;
+        const titleElement = document.createElement("strong");
+        titleElement.textContent = title;
+
+        const sizeElement = document.createElement("span");
+        sizeElement.textContent = `${block.size} B`;
+
+        element.append(titleElement, sizeElement);
 
         container.appendChild(element);
     });
@@ -223,10 +281,7 @@ function updateUI() {
 
 function addHistory(action, details) {
 
-    history.unshift({
-        action,
-        details
-    });
+    history.unshift({ action, details });
 
     const container = document.getElementById("history");
 
@@ -268,25 +323,20 @@ function showMessage(message, isError = false) {
 
 
 // ----------------------------------
-// Reset
+// Reset C++ and frontend state
 // ----------------------------------
 
 function resetMemory() {
 
-    blocks = [
-        {
-            offset: 0,
-            size: TOTAL_MEMORY,
-            isFree: true,
-            id: null
-        }
-    ];
+    if (!wasmModule) {
+        showMessage("Allocator is not ready yet.", true);
+        return;
+    }
 
-    nextId = 1;
-    history = [];
+    // Reinitialize the actual C++ allocator.
+    wasmModule.initializeArena(TOTAL_MEMORY);
 
-    document.getElementById("history").innerHTML =
-        '<p class="empty-state">No operations yet.</p>';
+    resetDisplayState();
 
     showMessage("Memory arena has been reset.");
 
@@ -324,5 +374,5 @@ document.getElementById("resetButton")
     .addEventListener("click", resetMemory);
 
 
-// Initial render
-updateUI();
+// Start the application.
+initializeMemoryLab();
