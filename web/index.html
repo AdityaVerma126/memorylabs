@@ -1,9 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="MemoryLab is an interactive C++ memory allocator visualizer featuring First Fit, Best Fit, Worst Fit and fragmentation analytics.">
 
     <title>MemoryLab | Allocator Visualizer</title>
 
@@ -12,34 +16,51 @@
 
 <body>
 
+    <!-- Header -->
     <header class="topbar">
+
         <div class="brand">
+
             <div class="brand-icon">M</div>
+
             <div>
                 <h1>MemoryLab</h1>
                 <p>Custom Memory Allocator</p>
             </div>
+
         </div>
 
         <div class="status">
             <span class="status-dot"></span>
-            Allocator Playground
+            <span id="allocatorStatus">Initializing allocator...</span>
         </div>
+
     </header>
+
 
     <main class="container">
 
+        <!-- Introduction -->
         <section class="intro">
+
             <div>
                 <p class="eyebrow">SYSTEMS ENGINEERING PROJECT</p>
-                <h2>Understand memory.<br>Visualize allocation.</h2>
+
+                <h2>
+                    Understand memory.<br>
+                    Visualize allocation.
+                </h2>
+
                 <p class="subtitle">
                     Experiment with memory allocation strategies
                     and understand how your heap changes.
                 </p>
             </div>
+
         </section>
 
+
+        <!-- Memory Statistics -->
         <section class="stats">
 
             <div class="stat-card">
@@ -62,50 +83,120 @@
                 <h3 id="allocationCount">0</h3>
             </div>
 
+            <div class="stat-card">
+                <p>Largest Free Block</p>
+                <h3 id="largestFreeBlock">1024 B</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>External Fragmentation</p>
+                <h3 id="fragmentation">0%</h3>
+            </div>
+
         </section>
 
+
+        <!-- Memory Visualization -->
         <section class="panel">
 
             <div class="section-heading">
+
                 <div>
                     <h3>Memory Visualization</h3>
                     <p>Current state of your memory arena</p>
                 </div>
 
-                <button id="resetButton" class="secondary-btn">
+                <button
+                    id="resetButton"
+                    class="secondary-btn"
+                    disabled
+                >
                     Reset Memory
                 </button>
+
             </div>
 
-            <div id="memoryBlocks" class="memory-blocks"></div>
 
+            <!-- Utilization -->
+            <div class="utilization-section">
+
+                <div class="utilization-heading">
+
+                    <span>Memory Utilization</span>
+
+                    <strong id="utilizationValue">0%</strong>
+
+                </div>
+
+                <div class="utilization-track">
+
+                    <div id="utilizationBar"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Memory Blocks -->
+            <div
+                id="memoryBlocks"
+                class="memory-blocks"
+                aria-label="Visual representation of memory blocks"
+            ></div>
+
+
+            <!-- Legend -->
             <div class="legend">
-                <span><i class="allocated-dot"></i> Allocated</span>
-                <span><i class="free-dot"></i> Free</span>
+
+                <span>
+                    <i class="allocated-dot"></i>
+                    Allocated
+                </span>
+
+                <span>
+                    <i class="free-dot"></i>
+                    Free
+                </span>
+
             </div>
 
         </section>
 
+
+        <!-- Allocation Controls -->
         <section class="panel controls-panel">
 
             <div class="section-heading">
+
                 <div>
                     <h3>Allocation Controls</h3>
                     <p>Choose a strategy and request memory</p>
                 </div>
+
             </div>
 
-            <label for="strategy">Allocation Strategy</label>
 
-            <select id="strategy">
+            <!-- Strategy -->
+            <label for="strategy">
+                Allocation Strategy
+            </label>
+
+            <select id="strategy" disabled>
+
                 <option value="first">First Fit</option>
+
                 <option value="best">Best Fit</option>
+
                 <option value="worst">Worst Fit</option>
+
             </select>
 
+
+            <!-- Allocation -->
             <div class="allocation-form">
 
                 <div>
+
                     <label for="allocationSize">
                         Requested memory (bytes)
                     </label>
@@ -114,19 +205,28 @@
                         type="number"
                         id="allocationSize"
                         min="1"
+                        step="1"
                         placeholder="Example: 200"
                     >
+
                 </div>
 
-                <button id="allocateButton" class="primary-btn">
+                <button
+                    id="allocateButton"
+                    class="primary-btn"
+                    disabled
+                >
                     Allocate Memory
                 </button>
 
             </div>
 
+
+            <!-- Deallocation -->
             <div class="allocation-form deallocation-form">
 
                 <div>
+
                     <label for="allocationId">
                         Allocation ID to release
                     </label>
@@ -135,46 +235,75 @@
                         type="number"
                         id="allocationId"
                         min="1"
+                        step="1"
                         placeholder="Example: 1"
                     >
+
                 </div>
 
-                <button id="deallocateButton" class="secondary-btn">
+                <button
+                    id="deallocateButton"
+                    class="secondary-btn"
+                    disabled
+                >
                     Deallocate
                 </button>
 
             </div>
 
-            <div id="message" class="message">
-                Ready to allocate memory.
+
+            <!-- Status Message -->
+            <div
+                id="message"
+                class="message"
+                role="status"
+                aria-live="polite"
+            >
+                Initializing C++ allocator...
             </div>
 
         </section>
 
+
+        <!-- Allocation History -->
         <section class="panel">
 
             <div class="section-heading">
+
                 <div>
                     <h3>Allocation History</h3>
                     <p>Recent allocator operations</p>
                 </div>
+
             </div>
 
             <div id="history" class="history">
-                <p class="empty-state">No operations yet.</p>
+
+                <p class="empty-state">
+                    No operations yet.
+                </p>
+
             </div>
 
         </section>
 
     </main>
 
-    <footer>
-        <p>MemoryLab · Built with C++ and Web Technologies</p>
-    </footer>
- <script src="memory_allocator.js"></script>
-    <script src="app.js"></script>
-   
 
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            MemoryLab · Built with C++ and WebAssembly
+        </p>
+
+    </footer>
+
+
+    <!-- Load WebAssembly before application JavaScript -->
+    <script src="memory_allocator.js"></script>
+    <script src="app.js"></script>
 
 </body>
+
 </html>
