@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MemoryLab | Allocator Visualizer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h1>MemoryLab</h1>
+                <p>Custom Memory Allocator</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Allocator Playground
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <div>
+                <p class="eyebrow">SYSTEMS ENGINEERING PROJECT</p>
+                <h2>Understand memory.<br>Visualize allocation.</h2>
+                <p class="subtitle">
+                    Experiment with memory allocation strategies
+                    and understand how your heap changes.
+                </p>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Memory</p>
+                <h3 id="totalMemory">1024 B</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Allocated Memory</p>
+                <h3 id="allocatedMemory">0 B</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Free Memory</p>
+                <h3 id="freeMemory">1024 B</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Allocation Count</p>
+                <h3 id="allocationCount">0</h3>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Memory Visualization</h3>
+                    <p>Current state of your memory arena</p>
+                </div>
+
+                <button id="resetButton" class="secondary-btn">
+                    Reset Memory
+                </button>
+            </div>
+
+            <div id="memoryBlocks" class="memory-blocks"></div>
+
+            <div class="legend">
+                <span><i class="allocated-dot"></i> Allocated</span>
+                <span><i class="free-dot"></i> Free</span>
+            </div>
+
+        </section>
+
+        <section class="panel controls-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Allocation Controls</h3>
+                    <p>Choose a strategy and request memory</p>
+                </div>
+            </div>
+
+            <label for="strategy">Allocation Strategy</label>
+
+            <select id="strategy">
+                <option value="first">First Fit</option>
+                <option value="best">Best Fit</option>
+                <option value="worst">Worst Fit</option>
+            </select>
+
+            <div class="allocation-form">
+
+                <div>
+                    <label for="allocationSize">
+                        Requested memory (bytes)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="allocationSize"
+                        min="1"
+                        placeholder="Example: 200"
+                    >
+                </div>
+
+                <button id="allocateButton" class="primary-btn">
+                    Allocate Memory
+                </button>
+
+            </div>
+
+            <div class="allocation-form deallocation-form">
+
+                <div>
+                    <label for="allocationId">
+                        Allocation ID to release
+                    </label>
+
+                    <input
+                        type="number"
+                        id="allocationId"
+                        min="1"
+                        placeholder="Example: 1"
+                    >
+                </div>
+
+                <button id="deallocateButton" class="secondary-btn">
+                    Deallocate
+                </button>
+
+            </div>
+
+            <div id="message" class="message">
+                Ready to allocate memory.
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Allocation History</h3>
+                    <p>Recent allocator operations</p>
+                </div>
+            </div>
+
+            <div id="history" class="history">
+                <p class="empty-state">No operations yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MemoryLab · Built with C++ and Web Technologies</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
